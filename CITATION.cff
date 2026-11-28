@@ -5,8 +5,8 @@ title: "Complexity of Polynomial Lyapunov Certificates"
 authors:
   - family-names: "LostPatrol"
     website: "https://github.com/LostPatrol"
-version: 0.1.0
+version: 0.1.1
 date-released: "2026-11-28"
 license: MIT
 repository-code: "https://github.com/LostPatrol/polynomial-lyapunov-certificate-complexity"
-url: "https://github.com/LostPatrol/polynomial-lyapunov-certificate-complexity/releases/tag/v0.1.0"
+url: "https://github.com/LostPatrol/polynomial-lyapunov-certificate-complexity/releases/tag/v0.1.1"

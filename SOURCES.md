@@ -1,0 +1,5 @@
+# Original sources
+
+- Jun Liu and Maxwell Fitzsimmons, *A Globally Asymptotically Stable Planar Homogeneous Polynomial Vector Field With No Polynomial Lyapunov Function*, arXiv:2607.16171 (2026). The published preprint gives a planar cubic family and a counterexample to a polynomial Lyapunov converse. This repository studies degree and approximation questions motivated by that family. [Original preprint](https://arxiv.org/abs/2607.16171)
+- Lluis Eriksson, *A sharp polynomial Lyapunov threshold for a stable cubic family*, AIRR version 2 (2026). Theorem 1 gives the threshold and Lemma 4 analyzes critical endpoints. The near-threshold degree rate considered here remains a proof question. [Original manuscript, version 2](https://airr.science/papers/ARR-2026-7W8BK4FK779W5ADJ/versions/v2/)
+- Lluis Eriksson, *Finite convex interpolation for polynomial Lyapunov existence*, AIRR version 1 (2026). Theorem 7.1 supplies a prior degree bound in its setting. [Original manuscript, version 1](https://airr.science/papers/ARR-2026-2XFZW9FFEA8SXTXF/versions/v1/)

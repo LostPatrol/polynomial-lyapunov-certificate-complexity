@@ -22,6 +22,8 @@ python -m venv .venv
 
 ## Cite this research artifact
 
+Primary papers and the exact source locations are listed in [SOURCES.md](SOURCES.md). Bibliographic entries are available in [references.bib](references.bib).
+
 Use the versioned GitHub release and [CITATION.cff](CITATION.cff) to identify the exact snapshot. The released files are available under the [MIT License](LICENSE).
 
 ## Research commitment
