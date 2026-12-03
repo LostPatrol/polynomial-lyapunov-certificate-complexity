@@ -1,0 +1,92 @@
+% Nonasymptotic obstruction with explicit endpoint-separation dependence.
+\subsection{An explicit finite-degree obstruction}
+
+Let \(D=|1-e^{4i\vartheta}|=4c/\rho^2\), \(M=b\sqrt D\), and
+\(V=\rho\sqrt D\) for the unperturbed data in \eqref{eq:profiles}.
+The next bound keeps the endpoint separation explicit as the arcs shrink.
+
+\begin{theorem}\label{thm:explicit}
+For every \(b>1\) and \(N\ge1\), a weak homogeneous certificate of degree
+\(2N\) requires
+\begin{equation}
+ \delta\ \ge\
+ 2^{-15}MV
+ \min\!\left\{\left(\frac{D}{64}\right)^2,
+                \left(\frac{2^{-18}}{NM}\right)^{4/5}\right\}.
+ \label{eq:explicit-exclusion}
+\end{equation}
+When \(0<\delta<2^{-27}b^{4/3}D^3\), this gives
+\(N\ge 2^{-18-75/4}b^{2/3}D^{3/4}\delta^{-5/4}\).
+For a local weak polynomial of total degree \(d\), both bounds apply
+with \(N=\lfloor d/2\rfloor\).
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:duality}, \(\delta>0\). Write \(q_1=e^{4i\vartheta}\)
+and take \(0<s\le D/64\). On the disk about \(1-s\) of radius \(s/4\),
+\(|z-q_1|\ge D/2\), \(|z-1|\le5s/4\), and \(1-|z|\ge3s/4\).
+Thus \(|f(z)|\ge V/(2\sqrt s)\). Dividing the Schwarz bound in
+\eqref{eq:duality} by \(|f|\) bounds \(H_N-H_*\) there by
+\(16\delta/(V\sqrt s)\). Its derivative at \(1-s\) is bounded by
+\(64\delta/(Vs^{3/2})\) by the Cauchy estimate. The coefficient
+of the radial derivative in the normalized squared Poisson identity
+is at most \(2s\), giving
+\begin{equation}
+ |(T_s*(U_N-U_*))(0)|\le144\delta/(V\sqrt s).
+ \label{eq:mass-difference}
+\end{equation}
+
+For \(|t|\le\pi\) the chord of angle \(t\) is at least \(2|t|/\pi\).
+Since \(r=1-s\ge3/4\) and \(\pi^2<12\),
+\(T_s(t)\le (8/s)(1+t^2/(4s^2))^{-2}\). Moreover
+\(U_*(t)\le (b/2)(\sqrt D\,|t|^{3/2}+t^2)\) by
+\eqref{eq:profiles} and the triangle inequality.
+For \(p=3/2,2\), splitting at 1 gives
+\(\int_0^\infty u^p/(1+u^2)^2\dd u\le2\). Consequently
+\[
+ (T_s*U_*)(0)\le \frac{16b}{\pi}
+       \big(\sqrt D\,(2s)^{3/2}+4s^2\big)
+ \le 19 M s^{3/2},
+\]
+using \(s/D\le1/64\), \(2^{3/2}<3\), and \(\pi>3\).
+On \(|t|\le5s\), the squared denominator of the Poisson factor is
+at most \(26s^2\) and \(1-r^2\ge(3/2)s\), so \(T_s(t)\ge 2^{-9}/s\).
+For \(\delta\le2^{-15}MV s^2\), the bound
+\eqref{eq:mass-difference} is less than \(Ms^{3/2}\). Thus
+\begin{equation}
+ \int_{-5s}^{5s}U_N(t)\dd t\le 2^{17}Ms^{5/2}.
+ \label{eq:explicit-local-mass}
+\end{equation}
+
+Now set \(s=\min\{D/64,(2^{-18}/(NM))^{2/5}\}\) and suppose
+\(\delta\le2^{-15}MV s^2\). A factor with center at distance
+at most \(4s\) from the endpoint and depth at most \(s\)
+contributes at least \(1/N\) to the integral in
+\eqref{eq:explicit-local-mass}. Its right side is at most
+\(1/(2N)\), so no such factor occurs. Hence every denominator
+modulus on \([s,2s]\) is at least \(s/2\), from the depth or
+from the chord of an angular distance at least \(2s\).
+At any \(t'\in[-2s,-s]\) the modulus increases by at most \(4s\).
+The positive-arc Poisson values are thus bounded by 81 times their
+values on the negative arc. Since \(F(t')\ge V/(2\sqrt s)\) on the
+negative arc, \eqref{eq:duality} gives
+\(U_N(t)\le 81\cdot 4\pi\delta/(V\sqrt s)
+< 2^{11}\delta/(V\sqrt s)\) on \([s,2s]\).
+
+On the same positive arc, the chord bounds
+\(|1-e^{it}|\ge s/2\) and \(|q_1-e^{it}|\ge D/2\) give
+\(U_*(t)\ge Ms^{3/2}/8\). It follows that \(U_N\le U_*/2\)
+and \(|(H_N-H_*)f|\ge MV s/32\) on the full arc. The last bound of
+\eqref{eq:duality}, applied at \(MV s/64\), requires
+\(\delta\ge MV s^2/(2048\pi)>2^{-15}MV s^2\), a contradiction.
+This proves \eqref{eq:explicit-exclusion}. Under the stated damping
+condition, the minimum must choose the second branch. Solving for
+\(N\) gives the claimed power and coefficient. The lowest-term
+reduction and monotonicity in the half-degree yield the local statement.
+\end{proof}
+
+In particular, \eqref{eq:explicit-exclusion} is a lower bound for the
+critical excess at every fixed degree. The prefactor
+\(b^{2/3}D^{3/4}\) in the small-excess regime is of order
+\((b-1)^{3/8}\) as \(b\downarrow1\), and of order \(b^{5/12}\) as
+\(b\to\infty\).

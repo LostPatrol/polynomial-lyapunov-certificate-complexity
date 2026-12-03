@@ -1,0 +1,199 @@
+% Proof of the moving two-endpoint structure and the sharp cubic migration.
+\section{Persistence under coefficient perturbations}
+\label{sec:perturbations}
+
+Fix \(r_0\in(0,1)\) and let \(\mathcal X\) consist of functions
+holomorphic on \(r_0<|z|<r_0^{-1}\), continuous on its closure, and
+real on \(\T\). Give it the closed-annulus sup norm as a real Banach
+space. For \(g\in\mathcal X\), define the normalized certificate threshold
+\[
+ \mathcal A(g)=\inf_{N\ge1,\ |\alpha_j|<1}\,
+      \max_{t\in\T}\{g(e^{it})+\Ima H_N(e^{it})\}.
+\]
+All angular derivatives of these profiles below use the boundary
+parameter \(t\). Here \(t\) is the original angle \(\phi=2\theta\).
+
+\begin{theorem}\label{thm:profiles}
+For each \(b>1\), \(\mathcal A\) is real analytic in a neighborhood of
+\(g_b(z)=b(z+z^{-1})/2\) in \(\mathcal X\).
+No finite list satisfies \(g+\Ima H_N\le a\) for
+\(a\le\mathcal A(g)\). For positive \(\delta=a-\mathcal A(g)\)
+sufficiently small, such a list requires \(N\gtrsim\delta^{-5/4}\),
+and \(N\lesssim\delta^{-5/4}\) suffices for
+\(g+\Ima H_N\le a-\delta/2\).
+The constants are uniform in a fixed neighborhood of \(g_b\).
+The first variation is
+\begin{equation}
+ D\mathcal A(g_b)[h]=\avg{G_b h},
+ \label{eq:profile-variation}
+\end{equation}
+where \(G_b\) is the boundary imaginary part of the original critical
+dual function.
+\end{theorem}
+
+\begin{proof}
+Let \(c>0\), \(\rho=\sqrt{1+c^2}\), \(\varphi=\arg(c+i)\), and
+\(\lambda=\varphi+\xi\), with \(\xi\) real. Use the first-quadrant
+square root \(f\) in the critical pair of Section~3 with
+\(\eta=e^{i\lambda}\) and free parameters \((c,\xi)\).
+Its singular endpoint and zero are \(p=e^{-i\lambda}\) and
+\(r_*=e^{i(4\varphi-\lambda)}\). It is pure imaginary and positive
+imaginary on the arc \(I\) oriented from \(p\) to \(r_*\), and
+positive real on the complementary open arc. Also
+\[
+ f(0)=c+i,\qquad f'(0)=2ic\,e^{i\xi}/\rho,\qquad
+ |f(z)|=\rho\sqrt{|z-r_*|/|z-p|}.
+\]
+Write \(k_j\) for the Laurent coefficients of \(fg\) on
+\(r_0<|z|<1\), with \(K=k_0\). Integrating on a fixed intermediate
+radius \(r_1\) gives uniform geometric decay
+\(|k_{-j}|\lesssim r_1^j\) for \(j\ge1\). In a parameter neighborhood
+the same decay holds for derivatives in the parameters because
+the square root there admits analytic continuation in \(c,\xi\)
+on the fixed integration circle. Define
+\begin{align}
+ a_g&=\Ima K-c, & q_0&=\Rea K+1-ca_g,\qquad
+ q(z)=q_0+\sum_{j\ge1}(k_{-j}z^{-j}+\overline{k_{-j}}z^j).
+ \label{eq:qprojection}
+\end{align}
+The series defines a real boundary function, with real-analytic
+parameter dependence into any \(C^k(\T)\). The negative Laurent
+terms of \(q-fg\) vanish and it extends across the inner disk.
+Thus \(H=i a_g+i(q-fg)/f\) is holomorphic on \(\D\). The
+choice \(q_0-K=(-a_g-i)(c+i)\) makes \(H(0)=1\).
+
+We solve \(q(p)=q(r_*)=0\) for \(c,\xi\).
+At \(g=g_b\), the only negative coefficient is
+\(k_{-1}=b(c+i)/2\), and \(K=i(bc/\rho)e^{i\xi}\).
+Substituting the endpoints and the formulas for \(\cos 2\varphi\)
+and \(\sin 2\varphi\) gives
+\begin{align*}
+ q(p)&=\rho^2-(b/\rho)\cos\xi-(3bc/\rho)\sin\xi,\\
+ q(r_*)&=\rho^2-(b/\rho)\cos\xi+(bc/\rho)\sin\xi.
+\end{align*}
+At \(\rho^3=b,\ \xi=0\), both residuals vanish and their real
+Jacobian in \(c,\xi\) is
+\begin{equation}
+ \begin{pmatrix}3c&-3bc/\rho\\3c&bc/\rho\end{pmatrix},
+ \qquad \det=12bc^2/\rho>0 .
+ \label{eq:endpoint-jacobian}
+\end{equation}
+The real-analytic implicit function theorem gives the nearby endpoints
+as functions of \(g\), and \eqref{eq:qprojection} gives \(a_g\).
+The two boundary zeros are simple at the base. The derivative signs
+on small disjoint endpoint neighborhoods and the sign on their
+compact complement persist by \(C^1\) continuity. Hence \(q\) has
+exactly two simple zeros, with positive sign on \(I\).
+At \(p,r_*\), \(q/f\) extends continuously from inside the disk with
+orders \(3/2,1/2\), respectively.
+
+Now \(U_*=\Rea H\) and \(w_*=a_g-g-\Ima H\) equal \(|q|/|f|\)
+on their respective complementary supports \(I\) and \(\T\setminus I\).
+The conditions \(F U_*=G w_*=0\) and
+\(\avg{U_*}=\avg{G}=1\) follow as in the base case.
+Taylor expansion of \(q\) at its simple zeros and the formula for
+\(|f|\) give uniform two-sided \(3/2\) and \(1/2\) powers at the
+respective endpoints. The derivatives on the supported sides obey
+the corresponding \(1/2\) and \(-1/2\) power bounds.
+The arc lengths stay bounded away from zero. Away from the endpoints
+the profiles have uniform positive lower bounds on the supported arcs.
+Closed-annulus control gives a uniform \(\|g''\|_\infty\).
+
+For any finite candidate with nonnegative slack,
+\(\Rea((H_N-H)f)=FU_N+Gw_N-(a-a_g)G\).
+The integrable singularity of \(f\) yields \eqref{eq:duality}, with
+\(a-a_g\) in place of \(\delta\), in exactly the Hardy argument.
+It excludes \(a\le a_g\) since \(U_N>0\) on the circle.
+After rotation to \(p\), the proof of Lemma~\ref{lem:endpointmass}
+uses the uniform power of \(f\) and the upper \(3/2\) power of \(U_*\).
+The count and comparison use in addition the lower \(3/2\) power on
+the supported side and \(F\gtrsim d(t,p)^{-1/2}\) on the other side.
+These conditions give the same \(\delta\)-degree lower bound.
+
+For the upper bound, the derivative and separation estimates just
+proved imply \eqref{eq:smoothedbounds} by Appendix~\ref{sec:smoothinverse}.
+That appendix extends the convolution kernel holomorphically over the
+density's support. It therefore applies to the present density with
+the same uniform constants. The Jacobian argument uses the deformed
+angle derivative and Poisson tail. The local midpoint calculation uses
+only the inverse chart and the near-arc comparabilities.
+Consequently \eqref{eq:jacerr} and \eqref{eq:quaderr} hold uniformly.
+The general second-order smoothing estimate in Section~\ref{sec:degree-upper} gives
+\eqref{eq:smoothing} for this \(g\).
+Choosing \(s^2=\delta/(2C)\) as before gives the asserted strict bound.
+Letting \(\delta\downarrow0\) identifies \(a_g=\mathcal A(g)\).
+
+At the base \(a_g=(bc/\rho)\cos\xi-c\) is stationary in
+\(c,\xi\), since \(b/\rho^3=1\) and \(\xi=0\).
+Only the direct variation in \(\Ima K\) contributes to the derivative.
+Its contour integral converges to the boundary mean as the radius
+tends to one, since the square-root singularity is integrable.
+The imaginary part is \(\avg{G_bh}\), proving
+\eqref{eq:profile-variation}.
+\end{proof}
+
+\begin{corollary}\label{cor:cubic-perturbations}
+Let \(E\) be an arbitrary real homogeneous cubic vector field in the
+plane with sufficiently small coefficient norm, and replace
+\(f_{a,b}\) by \(f_{a,b}+E\). There is an analytic threshold
+\(a_c(b,E)\) near \(a_*(b)\), within the globally asymptotically
+stable parameter region. There are no local weak polynomial
+certificates for \(a\le a_c\). For positive \(a-a_c\) sufficiently
+small, the local weak and global strict minimum degrees have the
+same order \((a-a_c)^{-5/4}\). There is a homogeneous strict
+certificate at the upper order with margin \((a-a_c)/2\) in
+\eqref{eq:margin}. The bounds are uniform in a fixed neighborhood
+of \(E=0\), and the first variation is
+\begin{equation}
+ D_E a_c(b,0)[E]
+ =\avg{G_b\bigl(B_E-(b\cos t-a_*(b))W_E\bigr)} ,
+ \label{eq:cubic-variation}
+\end{equation}
+where \(B_E(t)=e\cdot E(e)\), \(W_E(t)=Je\cdot E(e)\), and
+\(e=(\cos(t/2),\sin(t/2))\).
+\end{corollary}
+
+\begin{proof}
+The polar radial and angular coefficients are
+\(\beta(t)-a\) and \(\omega(t)\), where
+\(\beta=b\cos t+B_E\) and \(\omega=1+W_E\).
+Both perturbation projections are quartic in sine and cosine of
+\(t/2\), giving Laurent polynomials of degree at most two in
+\(e^{it}\). Small coefficients keep \(\omega\) positive and
+zero-free on the fixed annulus. Write \(a_0=a_*(b)\) and
+\(g_a=a_0+(\beta-a)/\omega\).
+This is near \(g_b\) in the required norm for \(a\) near \(a_0\).
+The normalized derivative in \eqref{eq:herglotz} becomes
+\(\omega(\Ima H_N+g_a-a_0)\).
+The equation \(\mathcal A(g_a)=a_0\) gives \(a_c\) by the analytic
+implicit function theorem, since at \(E=0\) its derivative in \(a\)
+is \(-1\). This follows from the translation rule
+\(\mathcal A(g+\gamma)=\mathcal A(g)+\gamma\) for constants \(\gamma\).
+Differentiating in \(E\) and using \eqref{eq:profile-variation}
+gives \eqref{eq:cubic-variation}.
+
+By monotonicity and constant translation in the threshold formula,
+the effective excess \(a_0-\mathcal A(g_a)\) lies between
+\((a-a_c)/\omega_{\max}\) and \((a-a_c)/\omega_{\min}\)
+when \(a>a_c\) is close. This transfers both rates.
+The lowest-term argument still applies after dividing the weak
+differential inequality by the positive \(\omega\).
+Radial damping is monotone for homogeneous certificates, so exclusion
+at \(a_c\) extends to all smaller \(a\).
+For the exact margin in \eqref{eq:margin}, construct the strict
+polynomial at \(a_c+(a-a_c)/2\). Increasing the damping to \(a\)
+adds exactly \((a-a_c)/2\) to its normalized descent by Euler's
+identity and preserves the degree. All choices can be made uniformly
+on compact subsets of \(b>1\) by a finite cover of the base profiles.
+
+For stability, let \(h=(\beta-a)/\omega\) and \(\mu=\avg{h}\).
+Near the base parameters \(\mu<0\), because its base value is
+\(-a_*(b)\). The positive function
+\[
+ r^2\exp\!\left[-\int_0^{2\theta}(h(t)-\mu)\dd t\right]
+\]
+is single-valued by periodicity, proper, and continuously
+differentiable at the origin. Its derivative is \(2r^2\omega\mu\)
+times itself. This yields global asymptotic stability throughout
+a neighborhood of the moved threshold.
+\end{proof}

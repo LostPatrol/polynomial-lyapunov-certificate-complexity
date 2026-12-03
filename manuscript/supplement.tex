@@ -1,0 +1,209 @@
+% Proof and reproduction supplement for the SICON review manuscript.
+\documentclass[review,supplement,hidelinks,onefignum,onetabnum]{siamart251216}
+\input{shared}
+\hypersetup{pdftitle={Supplementary Material: Sharp Degree and Perturbation Stability of Polynomial Lyapunov Certificates}}
+
+\begin{document}
+\maketitle
+
+\section{A fixed-displacement upper bound}
+
+The proof using a fixed complex displacement gives a second construction.
+For the notation of the main article, let \(B=s^{5/2}\), \(u=K_s*U_*\),
+\(W'=u/(2\pi)\), and let \(\varphi=W^{-1}\).
+The holomorphic local inverse has mass disks of radius comparable to \(ul\).
+Since \(\inf ul\gtrsim_b B\) and these disks glue, it extends over a band of
+width \(c_b B\). Fix small \(k>0\) and use the constant translation
+\(w\mapsto w-ikB\) inside this band.
+The function
+\[
+ Q_t(w)=\frac{1+e^{it-i\varphi(w-ikB)}}{1-e^{it-i\varphi(w-ikB)}}
+\]
+is holomorphic and 1-periodic for \(|\Im w|\le kB/4\).
+The inverse depth bounds and the uniform upper bound on \(u\) give
+\(-\Im\varphi(w-ikB)\gtrsim_b B\), so \(|Q_t|\lesssim_b B^{-1}\).
+The translation has unit derivative and preserves the integral by
+periodicity, so its integral is \(H_s(e^{it})\), first by continuation
+from inside the unit disk and then by continuity.
+
+Shifting the Fourier coefficient integrals upward or downward bounds
+their magnitudes by \(C_b B^{-1} e^{-c_bB|m|}\).
+The midpoint rule selects the nonzero frequencies equal to multiples
+of \(N\), up to unit-modulus phase factors.
+Its discrepancy is at most \(2 C_b B^{-1}e^{-c_bBN}/(1-e^{-c_bBN})\).
+Taking \(N\gtrsim_b B^{-1}\log(1/s)\) makes this at most \(s^2\).
+The smoothed profile satisfies \(v+g\le a_*+C_b s^2-w_s\) with
+\(w_s\ge0\), so choosing \(s^2\) proportional to \(\delta\) yields strict
+certificates at degree \(O_b(\delta^{-5/4}\log(1/\delta))\).
+
+\section{Fourier certificates at fixed damping}
+
+Put \(t=2\theta+\pi/4\), \(z=e^{it}\), and \(G=1-i\), so that
+\(g(t)=Gz+\bar G/z=2(\cos t+\sin t)\). For a homogeneous form with
+circular trace \(p\) of order at most \(N\), set
+\(h=\mathcal L_{N,a'}p=(a'-g)p-p'/N\). Its Fourier coefficients satisfy
+\begin{equation}
+ h_k=(a'-ik/N)p_k-Gp_{k-1}-\bar Gp_{k+1},\qquad p_k=0\quad (|k|>N).
+ \label{eq:fixed-fourier}
+\end{equation}
+Integration over future angles gives
+\[
+ p(t)=N\int_t^\infty e^{-N\int_t^u(a'-g(v))\dd v}\,h(u)\dd u .
+\]
+The boundary term at infinity vanishes for \(a'>0\) because \(g\) has
+mean zero. Thus \(h\equiv0\) implies \(p\equiv0\), and \(h\ge0\) with
+\(h\not\equiv0\) implies \(p>0\) by periodicity. At damping \(a\) this
+trace has normalized descent \(a-a'+h/p\).
+
+Pair conjugate-symmetric sequences by \(\ell_y(h)=\sum_k h_k\bar y_k\).
+Moving the coefficients of \eqref{eq:fixed-fourier} onto the second
+sequence shows that \(\ell_y\) annihilates the range exactly when
+\begin{equation}
+ (a'+ik/N)y_k-\bar G y_{k+1}-G y_{k-1}=0\qquad (|k|\le N).
+ \label{eq:fixed-adjoint}
+\end{equation}
+At \(k=0\) this is \(\bar G y_1=a'y_0/2+i\xi\) for \(\xi\in\mathbb R\).
+The remaining coefficients follow from the recurrence for \(k>0\)
+and conjugation for \(k<0\). Let \(y^{(0)}\) and \(y^{(1)}\) denote the
+solutions with \((y_0,\xi)=(1,0)\) and \((0,1)\), respectively. Their
+two pairings characterize membership in the range.
+
+For \(T(y)_{ij}=y_{i-j}\), \(0\le i,j\le N+1\), expansion gives
+\(\ell_y(|q|^2)=q^*T(y)q\), where \(q\) denotes both the analytic
+polynomial and its coefficient vector. At each excluded degree the
+checker proves \(T(y^{(0)}+\xi y^{(1)})\succ0\) for the saved rational
+\(\xi\) by testing its leading minors. It clears a positive common
+denominator and runs a fraction-free Toeplitz recursion. To describe
+the update, let \(r_k\) be the integer column, \(\Delta_j\) the leading
+determinants with \(\Delta_0=1\), and \(v_0=(1)\). With
+\(E_j=\sum_{k=0}^{j-1}r_{j-k}(v_{j-1})_k\), the update is
+\[
+ \Delta_{j+1}=\frac{\Delta_j^2-|E_j|^2}{\Delta_{j-1}},\qquad
+ v_j=\frac{\Delta_j(v_{j-1},0)-E_j(0,\overline{\operatorname{rev}v_{j-1}})}
+             {\Delta_{j-1}}.
+\]
+This update eliminates the last entry by combining a padded prediction
+vector with its reversed conjugate. The verification record derives the
+identity. All divisions are checked in integers.
+
+For a feasible degree, the saved Gaussian integer polynomials \(q_\pm\)
+give moment pairs \((u_\pm,v_\pm)=(\ell_{y^{(0)}}(|q_\pm|^2),
+\ell_{y^{(1)}}(|q_\pm|^2))\) with \(v_+>0>v_-\) and
+\(C=v_-u_+-v_+u_->0\). Then
+\[
+ h=1-\frac{v_-}{C}|q_+|^2+\frac{v_+}{C}|q_-|^2\ge1,
+ \qquad \ell_{y^{(0)}}(h)=\ell_{y^{(1)}}(h)=0.
+\]
+The trace reconstructed from \eqref{eq:fixed-fourier} is verified at
+every Fourier coefficient. The form is
+\(P=p_0 R^N+2\Rea\sum_{k=1}^N p_k e^{ik\pi/4}(x+iy)^{2k}R^{N-k}\).
+For the margin enclosures in Table~\ref{tab:fixed-margin}, the lower
+endpoint is \(a-a'\) from this construction. The upper endpoint is
+\(a-a'\) at a smaller tested damping with a positive definite dual
+matrix. Both bounds are strict for the maximum, since the construction
+has \(h\ge1\) and the dual excludes weak decrease at the proposed margin.
+
+\begin{table}[tb]
+\centering
+\caption{Certified intervals for the maximal uniform normalized descent at
+\(b=2\sqrt2\) and \(a=10727/10000\). The degree-\(4{,}656\) certificate
+below provides a comparison margin of \(11599/5120000\approx0.00226543\).}
+\label{tab:fixed-margin}
+\begin{tabular}{rrr}
+\toprule
+Degree & Lower endpoint & Upper endpoint \\
+\midrule
+\(104\)&\(0.00012786\)&\(0.00012787\)\\
+\(110\)&\(0.00291169\)&\(0.00291170\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Historical factored certificates}
+
+Take \(b=2\sqrt2\), \(a_*=1\), and shift the angular argument as in the
+main article. Each dyadic factor \(\beta_j=(A_j+iB_j)/2^{22}\) is
+specified in \texttt{r16-dyadic-witnesses.json}. It gives the factor
+\(Q_\alpha\) of the main article with \(\alpha=e^{i\pi/4}\beta_j\).
+The exact check first verifies \(A_j^2+B_j^2<2^{44}\), so these factors
+are positive definite. Strict decrease follows if
+\[
+ F(t)=2(\cos t+\sin t)+\frac{1}{N}\sum_j
+       \frac{2\Ima(\beta_j e^{it})}{|1-\beta_j e^{it}|^2}<a
+ \quad\hbox{for all }t.
+\]
+The two rational charts
+\(z_\pm(u)=\pm(1-u^2+2iu)/(1+u^2)\), \(-1\le u\le1\),
+cover the whole circle. With mesh \(u=j/m\), \(m=8192\), each cell
+has angular length at most \(2/m\) because \(|dt/du|\le2\).
+
+At each endpoint floor the two exact chart coordinates at
+scale \(Q=2^{22}\). The complex product with the frozen factor,
+floored at the same scale, has absolute error at most \(3/Q\)
+in each coordinate. If \(X,Y\) are the fixed-point absolute
+coordinate distances from \(1+0i\) in integer units, the squared
+denominator lies in
+\[
+ Q^{-2}\big[(X-3)_+^2+(Y-3)_+^2\big]
+ \ \le\ |1-\beta_j e^{it}|^2\
+ \le\ Q^{-2}\big[(X+3)^2+(Y+3)^2\big].
+\]
+Upper numerators of positive sign use the lower denominator and
+negative ones use the upper denominator. All sample summands and
+the forcing are rounded upward in units of \(2^{-16}\).
+
+On each cell a lower bound \(d_j>0\) for \(|1-\beta_j e^{it}|\) comes
+from the larger lower coordinate distance at its left endpoint, minus
+\(2/m\), rounded down at scale \(2^{18}\). Two derivatives of the kernel
+give \(|F''|\le 4+(8/N)\sum_j d_j^{-3}\). Linear interpolation then
+bounds the cell error by \(\sup|F''|/(2m^2)\), rounded upward. The
+distance floor \(64/2^{18}\) and \(N<2^{16}\) keep the vectorized
+arithmetic in signed 64-bit integers. Final comparisons are rational.
+
+\begin{table}[tb]
+\centering
+\caption{Integer enclosures for the three historical factored certificates.
+The degree-\(4{,}656\) factors are also tested at the fixed damping.}
+\label{tab:exact}
+\begin{tabular}{rrrr}
+\toprule
+Degree & Damping \(a\) & Upper bound for \(\max F\) & Margin \\
+\midrule
+\(2{,}048\)&\(1261/1000\)&\(36873/32768\)&\(555931/4096000\)\\
+\(4{,}656\)&\(2287/2000\)&\(8769/8192\)&\(74819/1024000\)\\
+\(4{,}656\)&\(10727/10000\)&\(8769/8192\)&\(11599/5120000\)\\
+\(11{,}586\)&\(10727/10000\)&\(69423/65536\)&\(548417/40960000\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The historical trial used \(k=0.02\) and \(N=\lceil 32/s^{5/2}\rceil\).
+For \(s=0.25\), \(0.18\), and \(0.125\), the sampled ratios of
+positive discrepancy to slack were \(0.67105\), \(0.71026\),
+and \(0.73876\), respectively, above the
+target bound \(1/2\). A run at \(k=0.01\) and
+\(N=\lceil 64/s^{5/2}\rceil\) gave \(0.33281\), \(0.35143\), and \(0.36547\)
+on the same angular sample size. The first run supplies the
+node arrays rounded to the dyadic witnesses in Table~\ref{tab:exact}.
+That table concerns strict decrease with the displayed rational
+damping. Neither experimental ratio is used in a degree bound.
+
+\section{Reproducibility}
+
+For fixed damping, \texttt{verify\_fixed\_degree.py} reads the saved
+rational data and exports both Fourier traces. The historical replay and
+check use \texttt{reproduce\_r16.py} and \texttt{verify\_r16.py}.
+The symbolic check covers the endpoint residuals, base Jacobian, and
+first variation. The verification record gives the commands and data.
+
+\section{Machine-checked proof bridges}
+
+Lean 4.36.0 with pinned mathlib verifies the squared Poisson identity,
+depth-neighborhood mass, local count and exclusion, factor-81 kernel
+comparison, and endpoint determinant. For disk factors it verifies
+positivity of the product and its strict Lie descent given an angular
+margin as in Table~\ref{tab:exact}. The kernel's audit of twelve
+declarations reported \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} for each. The source, commands, and complete
+output accompany the verification package.
+\end{document}

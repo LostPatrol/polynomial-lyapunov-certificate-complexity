@@ -1,0 +1,784 @@
+% SICON review manuscript. See BUILD.md for the official class and build commands.
+\documentclass[review,hidelinks,onefignum,onetabnum]{siamart251216}
+\input{shared}
+\hypersetup{pdftitle={Sharp Degree and Perturbation Stability of Polynomial Lyapunov Certificates}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the minimum degree of polynomial Lyapunov certificates near the
+threshold of a globally asymptotically stable planar cubic family.
+For fixed forcing amplitude greater than one, the degree grows as the inverse
+five-fourths power of the damping excess. The lower bound gives an explicit
+finite-degree obstruction for local weak certificates. The matching strict
+construction discretizes a variable complex mass contour for a smoothed
+critical Herglotz density. Under small homogeneous cubic perturbations,
+the exponent persists relative to an analytic threshold whose first
+variation we compute. At fixed rational damping, Fourier duality determines
+the exact minimum degree and bounds the achievable descent margin.
+\end{abstract}
+
+\begin{keywords}
+polynomial Lyapunov functions, minimum degree, homogeneous cubic systems,
+Poisson kernels, equal-weight quadrature, perturbation of thresholds
+\end{keywords}
+
+\begin{MSCcodes}
+93D05, 34D23, 30E20, 65D32
+\end{MSCcodes}
+
+\section{Introduction}
+
+Algebraic Lyapunov methods depend on the complexity of the permitted
+certificate. Ahmadi and Parrilo exhibited stable homogeneous cubic systems
+of fixed dimension with unbounded minimum polynomial Lyapunov degree
+\cite{AhmadiParrilo}. Recent results study certificates of nonexistence for
+poly-quadratic parameter-varying systems \cite{MeijerDolkHeemels}, degree
+hierarchies derived from quadratic certificates for lifted linear systems
+\cite{AbdelraoufEtAl}, and converse existence for compatible safety and
+stability certificates \cite{MestresCortes}. Exact and formally checkable
+polynomial certificates have also been developed for discrete-time systems
+\cite{DevadzeEtAl}. This raises the question of how rapidly the
+certificate degree increases near a known boundary of polynomial
+certifiability for an explicit continuous-time system.
+
+Liu and Fitzsimmons gave a globally asymptotically stable planar cubic
+family containing a system without a local analytic Lyapunov function
+\cite[Theorem~II.2 and Sec.~IV-D]{LiuFitzsimmons}. Eriksson identified
+the polynomial-certificate threshold and its complementary harmonic
+data \cite[Theorem~1 and Lemma~4]{ErikssonCubic}. The sufficient
+polynomial degree was \(O_b(\delta^{-3})\). A general moment formulation
+for planar fields with nonvanishing angular speed gives a constructive
+\(O_b(\delta^{-2})\) bound for this family
+\cite[Theorem~7.1 and Eq.~(22)]{ErikssonInterpolation}.
+
+We prove the matching degree law \(\Theta_b(\delta^{-5/4})\). The lower
+bound counts equal-weight Poisson factors near the endpoint where the
+critical density vanishes to order \(3/2\). The count uses both the
+angular centers and the radial depths, yielding an explicit necessary
+condition at every degree and exposing the role of the distance between
+the critical endpoints. The upper bound constructs a strict certificate by
+choosing a contour displacement in the complex mass coordinate. The
+displacement keeps the discrete error below the angular slack at every
+target. For perturbations, two nondegenerate endpoint equations continue
+the complementary critical data and yield the same sharp exponent
+relative to the moving threshold. At fixed damping, two Fourier moments
+give Toeplitz degree exclusions and allow exact reconstruction of a strict
+certificate from a positive trigonometric numerator.
+
+Local mass also governs exact equal-weight trigonometric quadrature
+for doubling weights \cite[Theorem~1.2]{GilboaPeled}. Here the limiting
+density vanishes on an open arc and the discrete data include radial
+depths. Contour estimates for near-singular quadrature also depend on the
+complex geometry at the target \cite{Klinteberg2022,SorgentoneTornberg}.
+We apply the classical midpoint residue formula \cite[Sec.~5]{JavedTrefethen}
+to a target-dependent interval of whole cells. Its two vertical sides
+are estimated at the local slack scale.
+
+\section{Setting and main result}
+
+For \(X=(x,y)^T\), let \(R=x^2+y^2\), \(U=x^2-y^2\), and
+\(JX=(-y,x)^T\). Consider
+\begin{equation}
+ f_{a,b}(X)=(-aR+bU)X+RJX,\qquad
+ a_*(b)=(b^{2/3}-1)^{3/2},\qquad \delta=a-a_*(b).
+ \label{eq:family}
+\end{equation}
+The polar equations are \(\dot r=r^3(-a+b\cos2\theta)\) and
+\(\dot\theta=r^2\). For \(a>0\), the coercive Lyapunov function
+\(r^2\exp(-b\sin2\theta)\) has derivative equal to itself times
+\(-2ar^2\) \cite{LiuFitzsimmons}. We call a polynomial a local weak
+certificate if it vanishes at \(0\), is positive in a punctured
+neighborhood of \(0\), and has nonpositive Lie derivative there.
+Strict certificates require negative Lie derivative. Homogeneity
+extends either inequality to all nonzero states.
+
+\begin{theorem}\label{thm:main}
+For \(b>1\), there are \(c_b,C_b,\delta_b>0\) such that for
+\(0<\delta<\delta_b\), each local weak polynomial certificate for
+\eqref{eq:family} has total degree at least \(c_b\delta^{-5/4}\).
+There is a strict homogeneous polynomial certificate \(P\) of degree
+at most \(C_b\delta^{-5/4}\) satisfying
+\begin{equation}
+ -L_{f_{a,b}}P(X)\ \ge\ \tfrac{\delta}{2}\deg(P)\,R P(X)
+ \qquad (X\ne 0).
+ \label{eq:margin}
+\end{equation}
+The constants can be chosen uniformly on compact subsets of
+\(1<b<\infty\).
+\end{theorem}
+
+Theorem~\ref{thm:main} gives the same sharp order for the least degree
+in the local and global problems, for weak and strict decrease, and
+for homogeneous and unrestricted polynomials. The construction also
+bounds the normalized logarithmic gradient on the unit circle by a
+constant depending only on \(b\).
+
+Throughout the proof, \(d\) denotes shorter arc distance on \(\T\).
+We use \(d\sigma=dt/(2\pi)\) and write \(\avg{h}=\int_\T h\dd\sigma\).
+Constants in \(\lesssim\) and \(\asymp\) may depend on \(b\) and fixed
+numerical choices. They are independent of the factor count and the
+small scale.
+
+\section{Analytic representation and duality}
+
+\begin{lemma}[Equal weights]\label{lem:representation}
+A positive homogeneous binary form of degree \(2N\) has circular trace
+\(p(\phi)=C\prod_{j=1}^N |1-\alpha_j e^{i\phi}|^2\), where
+\(\phi=2\theta\) and \(|\alpha_j|<1\). Its normalized Lie derivative is
+\begin{equation}
+ \frac{L_{f_{a,b}}P}{2N R P}
+ =-a+b\cos\phi+\Ima H_N(e^{i\phi}),\qquad
+ H_N(z)=\frac1N\sum_{j=1}^N\frac{1+\alpha_j z}{1-\alpha_j z}.
+ \label{eq:herglotz}
+\end{equation}
+Conversely every such sum gives a positive homogeneous form of
+degree \(2N\).
+\end{lemma}
+
+\begin{proof}
+The frequencies of \(p\) in \(\phi\) are at most \(N\).
+Fej\'er--Riesz factorization provides the factors. Pad with
+\(\alpha_j=0\) to reach \(N\) if the actual trace degree is smaller.
+Differentiation of one log factor gives
+\(2\Ima(\alpha_j e^{i\phi}/(1-\alpha_j e^{i\phi}))\), so
+\(p'/ (Np)=\Ima H_N\). The polar equations give \eqref{eq:herglotz}.
+For the converse use the product of
+\begin{equation}
+ Q_\alpha=(1+|\alpha|^2)R-2\Rea(\alpha)U+4\Ima(\alpha)xy.
+ \label{eq:Q}
+\end{equation}
+Each factor has eigenvalues \((1\pm|\alpha|)^2\).
+\end{proof}
+
+We use the critical pair of \cite[Lemma~4]{ErikssonCubic}.
+Let \(c=\sqrt{b^{2/3}-1}\), \(\rho=\sqrt{1+c^2}\),
+\(\eta=(c+i)/\rho=e^{i\vartheta}\), and \(L=4\vartheta\in(0,2\pi)\).
+In the original disk coordinate put
+\begin{align*}
+ M(z)&=c^2-1+2ic\,\frac{1+\eta z}{1-\eta z}
+     =(c+i)^2\frac{1-e^{-iL}\eta z}{1-\eta z},\\
+ f(z)&=\sqrt{M(z)},\\
+ q(z)&=1-c^4+\tfrac b2[(c-i)z+(c+i)z^{-1}],\\
+ H_*(z)&=ia_*-\tfrac{ib}{2}(z+z^{-1})+i q(z)/f(z).
+\end{align*}
+Take the square root in the first quadrant, since \(M(\D)\) lies
+in the upper half-plane. At zero \(f(0)=c+i\) and \(f'(0)=2ic/\rho\).
+The \(z^{-1}\) terms in \(H_*\) cancel. Its constant is
+\(ic^3+(1-c^2)(1+ic)+c(c-i)=1\).
+
+In the shifted angle \(t=\phi+\vartheta\), let \(I=(0,L)\) and
+\(g(t)=b\cos(t-\vartheta)\). We use the same letters for the disk
+functions composed with \(z\mapsto\bar\eta z\). Define the boundary data
+\(F+iG=f\), \(U_*+iv_*=H_*\), and \(w_*=a_*-g-v_*\). Then
+\begin{equation}
+ U_*=D_*1_I,\qquad w_*=D_*1_{\T\setminus I},\qquad
+ D_*(t)=\tfrac b2 |e^{it}-1|^{3/2}|e^{it}-e^{iL}|^{1/2}.
+ \label{eq:profiles}
+\end{equation}
+Indeed \(M(e^{it})=c^2-1-2c\cot(t/2)\) is negative on \(I\)
+and positive on its complementary open arc. The sign of
+\(q=b\rho(\cos(t-2\vartheta)-\cos(2\vartheta))\) is the opposite.
+The modulus of \(q/f\) on the boundary gives \eqref{eq:profiles}.
+The formula for \(M\) and the simple zeros of \(q\) at both endpoints
+give \(q/f\to 0\) there from inside the disk. Thus \(H_*\) is
+continuous on the closed disk. The complementarity is
+\(F U_*=G w_*=0\), with \(F,G\ge0\) and \(\avg{U_*}=\avg{G}=1\).
+Near 0, \(|f(z)|\asymp |1-z|^{-1/2}\), and on the negative arc
+\(F(t)\asymp |t|^{-1/2}\).
+
+\begin{lemma}[Hardy estimate]\label{lem:hardy}
+For a homogeneous weak certificate, let \(U_N+i v_N=H_N\) on the
+shifted boundary, \(w_N=a-g-v_N\), and \(A=(H_N-H_*)f\). Then
+\begin{equation}
+ \avg{F U_N+G w_N}=\delta,\qquad
+ |A(z)|\le \frac{4\delta}{1-|z|},\qquad
+ \sigma\{|A|>\lambda\}\le\frac{16\delta}{\lambda}.
+ \label{eq:duality}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function \(A\) is analytic with \(A(0)=0\). Its boundary real
+part is \(h=FU_N+Gw_N-\delta G\). For a fixed list of factors,
+\(H_N,H_*\) are bounded on the closed disk. The pole of \(f(re^{it})\)
+is dominated for \(r\ge 1/2\) by \(C d(t,0)^{-1/2}\), which is
+integrable. Taking radial limits in the mean-value and Schwarz
+formulas identifies \(A\) with the Schwarz integral \(\mathcal S h\)
+without a singular measure or an imaginary constant. The same
+dominance gives \(\avg{G}=1\). The mean of \(h\) is zero, and
+nonnegativity of \(FU_N+Gw_N\) gives \(\|h\|_1\le 2\delta\).
+The kernel of \(\mathcal S\) has modulus at most \(2/(1-|z|)\).
+
+For any \(\psi\ge0\) integrable on \(\T\) let \(S=\mathcal S\psi\)
+and \(m=\avg{\psi}\). The real part of \(S/(\lambda+S)\) is
+nonnegative in the disk and at least \(1/4\) where \(|S|\ge\lambda\).
+Its mean at every radius is \(m/(\lambda+m)\).
+Apply this to \(h_+\) and \(h_-\) at level \(\lambda/2\)
+and pass to the radial limit of their difference.
+This bounds the distribution of \(A\) by \(8\|h\|_1/\lambda\).
+\end{proof}
+
+\section{Degree lower bound}
+
+\begin{lemma}[Endpoint mass]\label{lem:endpointmass}
+For fixed \(K>0\) and sufficiently small \(s>0\),
+\[
+ \int_{d(t,0)\le Ks} U_N(t)\dd t\lesssim_K s^{5/2}
+ \qquad (\delta\le s^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(r=1-s\), let \(P_r=(1-r^2)/|1-re^{it}|^2\), and set
+\(T_s=P_r^2/((1+r^2)/(1-r^2))\).
+Direct differentiation gives
+\(P_r^2=r\partial_rP_r+((1+r^2)/(1-r^2))P_r\).
+On \(|z-r|\le s/4\), division by \(f\) in
+\eqref{eq:duality} gives \(|H_N-H_*|\lesssim\delta/\sqrt{s}\).
+Cauchy's estimate gives \(|(H_N-H_*)'(r)|\lesssim\delta/s^{3/2}\).
+The identity and the Poisson formula therefore give
+\[
+ |(T_s*(U_N-U_*))(0)|\lesssim\delta/\sqrt{s}.
+\]
+As \(T_s(t)\asymp s^3/(s^2+d(t,0)^2)^2\) and
+\(U_*(t)\lesssim d(t,0)^{3/2}\), one has
+\((T_s*U_*)(0)\lesssim s^{3/2}\). On the stated arc
+\(T_s\gtrsim_K 1/s\), yielding the result.
+\end{proof}
+
+Write each shifted parameter as \(\beta_j=\varrho_j e^{-it_j}\)
+and its depth as \(\tau_j=1-\varrho_j\). Its real kernel is
+\(P_{\varrho_j}(t-t_j)\). Call a factor local at scale \(s\) if
+\(d(t_j,0)\le4s\) and \(\tau_j\le s\).
+Its kernel is at least \((2\tau_j)^{-1}\) on
+\(d(t,t_j)\le\tau_j\), by the denominator formula
+\(\tau_j^2+4\varrho_j\sin^2((t-t_j)/2)\).
+That arc lies in \(d(t,0)\le5s\), so each local factor contributes
+at least \(1/N\) to the unnormalized integral in
+Lemma~\ref{lem:endpointmass}.
+
+Choose \(s=\min(s_b,N^{-2/5})\) with \(s_b>0\) fixed small enough
+that \([s,2s]\) is in \(I\) and \([-2s,-s]\) lies across its
+endpoint. If \(\delta>s^2\) then the required bound
+\(\delta\gtrsim s^2\) holds. Otherwise there are at most
+\(C_bNs^{5/2}\le C_b\) local factors. Remove intervals of radius
+\(\epsilon s\) around their centers from \([s,2s]\) with
+\(\epsilon\) fixed small. The remaining set \(E\) has length at least
+\(s/2\). For every factor and \(t\in E\), the denominator
+\(|1-\varrho_j e^{i(t-t_j)}|\) is at least a fixed multiple of
+\(s\). For \(\tau_j>s\) use depth. Otherwise \(\varrho_j\ge 1/2\)
+and the angular distance is at least \(\epsilon s\) for the local
+factors and \(2s\) for the rest. For \(t'\in[-2s,-s]\) the denominator
+at \(t'\) is at most that at \(t\) plus \(4s\), so
+\(P_{\varrho_j}(t-t_j)\lesssim P_{\varrho_j}(t'-t_j)\).
+Averaging over the factors and then over \(t'\), and using
+\eqref{eq:duality} with \(F(t')\gtrsim s^{-1/2}\), yields
+\[
+ U_N(t)\lesssim \frac{1}{s}\int_{-2s}^{-s}U_N(t')\dd t'
+ \lesssim \delta/\sqrt{s}\qquad(t\in E).
+\]
+When \(\delta/s^2\) is sufficiently small, \(U_N(t)\le U_*(t)/2\)
+on \(E\) since \(U_*\gtrsim s^{3/2}\) there. Thus
+\(|A|\ge |f||U_N-U_*|\gtrsim s\) on \(E\).
+Lemma~\ref{lem:hardy} gives \(s\lesssim \delta/s\), and the same
+lower bound for \(\delta\) holds whenever \(\delta/s^2\) exceeds
+the fixed small cutoff. Hence
+\(\delta\gtrsim \min(s_b^2,N^{-4/5})\). For small \(\delta\) this is
+\(N\gtrsim\delta^{-5/4}\).
+
+For a local weak polynomial let \(P_m\) be the first nonzero
+homogeneous term. Limits along rays give \(P_m\ge0\) and
+\(L_fP_m\le0\). Its circle trace in \(\theta\) satisfies
+\(p_m'+m(-a+b\cos2\theta)p_m\le0\). The positive integrating
+factor makes the product nonincreasing in forward angle. A zero
+forces it to vanish forward and hence everywhere by periodicity.
+Thus the trace is positive, \(m\) is even, and the total degree
+is at least the homogeneous lower bound. This reduction is also
+used in \cite[Sec.~6]{ErikssonCubic}.
+
+\input{quantitative}
+
+\section{Degree upper bound}\label{sec:degree-upper}
+
+For small \(s>0\) set \(B=s^{5/2}\) and
+\[
+ K_s(t)=Z_s^{-1}(s^2+2-2\cos t)^{-7/4},\qquad
+ Z_s=\avg{(s^2+2-2\cos t)^{-7/4}}.
+\]
+Then \(K_s\asymp B/(s+d(t,0))^{7/2}\) and
+\(\avg{d(t,0)^2K_s}\lesssim s^2\).
+Put \(u=K_s*U_*\), \(v=K_s*v_*\), \(w_s=K_s*w_*\), and let
+\(H_s\) be the analytic average of the rotations of \(H_*\)
+against \(K_s\). Its boundary values are \(u+iv\) and \(H_s(0)=1\).
+Evenness and the second moment give
+\(\|g-K_s*g\|_\infty\le
+\tfrac12\|g''\|_\infty\langle d(t,0)^2K_s(t)\rangle\lesssim s^2\).
+Consequently
+\begin{equation}
+ v(t)+g(t)\le a_*+C_b s^2-w_s(t).
+ \label{eq:smoothing}
+\end{equation}
+Define the two scales
+\begin{equation}
+ \ell(t)=\sqrt{s^2+2-2\cos t}\sqrt{s^2+2-2\cos(t-L)},\qquad
+ l(t)=s+\dist(t,I).
+ \label{eq:lengths}
+\end{equation}
+Appendix~\ref{sec:smoothinverse} proves
+\begin{equation}
+ \ell u,\ \ell w_s,\ ul\ \gtrsim B,\qquad
+ |u'|\lesssim u/\ell,\qquad l\lesssim\ell,
+ \label{eq:smoothedbounds}
+\end{equation}
+and constructs a consistent local holomorphic inverse of
+\(W(t)=(2\pi)^{-1}\int_0^t u(t')\dd t'\).
+Write that inverse as \(\varphi\), with
+\(\varphi(x+1)=\varphi(x)+2\pi\).
+The Herglotz representation of \(H_s\), expressed in mass
+coordinates, is the integral over one period of
+\[
+ K(x,z)=\frac{1+ze^{-i\varphi(x)}}{1-ze^{-i\varphi(x)}} .
+\]
+Choose a small fixed \(k>0\), and define
+\[
+ y(t)=kB[1+\log(1+\ell(t)u(t)/B)],\qquad Y=y\circ\varphi,\qquad
+ \xi(x)=\varphi(x-iY(x)).
+\]
+For \(H_{\rm var}(z)=\int_0^1 K(x-iY(x),z)\dd x\), the
+estimates of Appendices~\ref{sec:smoothinverse} and
+\ref{sec:jacobian} give
+\begin{equation}
+ |\Ima(H_{\rm var}-H_s)(e^{it})|\le C_b kB/\ell(t).
+ \label{eq:jacerr}
+\end{equation}
+The imaginary part selects the Poisson kernel in the Jacobian
+correction. Its near-field integral remains bounded under the
+deformed angle map.
+
+Let \(x_j=(j-1/2)/N\) and \(\beta_j=e^{-i\xi(x_j)}\). These
+parameters lie in \(\D\). For \(H_N\) their Herglotz average,
+Appendix~\ref{sec:quad} proves that for each \(\epsilon>0\),
+there is \(K_b>0\), depending on \(\epsilon\) and the fixed \(k\),
+such that
+\begin{equation}
+ |(H_N-H_{\rm var})(e^{it})|\le\epsilon B/\ell(t)
+ \qquad (N\ge K_b/B).
+ \label{eq:quaderr}
+\end{equation}
+Fix \(k\) small enough and then \(K_b\) large enough that
+\eqref{eq:jacerr} and \eqref{eq:quaderr} each use at most \(w_s/4\)
+by \eqref{eq:smoothedbounds}. Then
+\(v_N+g\le a_*+C_b s^2-w_s/2\) by \eqref{eq:smoothing}.
+Take \(s^2=\delta/(2C_b)\) and \(N=\lceil K_b/B\rceil\).
+The product in \eqref{eq:Q} with \(\alpha_j=\eta\beta_j\)
+satisfies \eqref{eq:margin} and has degree \(O_b(\delta^{-5/4})\).
+The argument constructs a strict form of every even degree
+\(2N\) above the stated bound on \(N\).
+
+On the unit circle the radial component of
+\(\nabla\log P/(2N)\) is one and the angular component is \(v_N\).
+The function \(v=K_s*v_*\) has bounded sup norm.
+Equations~\eqref{eq:jacerr}--\eqref{eq:quaderr} add at most
+\(C_b B/\min\ell=O_b(s^{3/2})\) to that bound.
+The estimates are uniform where \(b,c,\rho\) are bounded above,
+\(c\) is bounded away from zero, and the two critical arc lengths
+are bounded below. Every compact subset of \(b>1\) satisfies these
+conditions, completing the proof of Theorem~\ref{thm:main}.
+
+\input{perturbations}
+
+\Needspace{5\baselineskip}
+\section{Fixed-degree thresholds and certificates}
+
+\begin{corollary}\label{cor:fixed}
+Let \(a_N(b,E)\) be the infimum of damping parameters admitting a
+weak homogeneous certificate of degree exactly \(2N\) for
+\(f_{a,b}+E\), under the hypotheses of Corollary~\ref{cor:cubic-perturbations}.
+The weak and strict feasibility intervals are
+\([a_N(b,E),\infty)\) and \((a_N(b,E),\infty)\), respectively. Moreover,
+\[
+ a_N(b,E)-a_c(b,E)\asymp_b N^{-4/5}\qquad (N\to\infty)
+\]
+uniformly for \(E\) in the stated neighborhood.
+For \(E=0\), Theorem~\ref{thm:explicit} gives an explicit lower
+bound for every \(N\).
+\end{corollary}
+
+\begin{proof}
+The feasible set is nonempty because \(R^N\) is strict when
+\(a>\max_t\beta(t)\). Corollary~\ref{cor:cubic-perturbations}
+excludes \(a\le a_c\).
+Normalize the traces of a minimizing
+sequence by mean one. Nonnegativity bounds all Fourier coefficients
+by one in modulus. Take a convergent subsequence in this
+finite-dimensional space. Its limit corresponds to a homogeneous
+form of degree \(2N\), has nonnegative trace with mean one, and
+satisfies the weak differential inequality by coefficient convergence.
+Positive angular speed allows the integrating factor to make the
+trace positive. Increasing \(a\) makes this form strict, and
+strict feasibility is open by continuity and circle compactness.
+The upper construction is valid for every integer \(N\) above
+its threshold, so at \(\delta=C_bN^{-4/5}\) with \(C_b\)
+sufficiently large a strict certificate of degree exactly \(2N\)
+exists. For large \(N\) the weak threshold therefore lies in the
+small-excess regime of the lower bound. This gives the two-sided rate.
+\end{proof}
+
+\section{Exact minimum degree at fixed damping}
+
+For a certificate \(P\), a uniform normalized descent margin \(m\) means
+\(-L_{f_{a,b}}P\ge m\deg(P)RP\) wherever the certificate is required to
+hold. Fix \(b=2\sqrt2\) and \(a=10727/10000\). The full-circle bound
+for the degree-\(4{,}656\) factored certificate in the supplement gives
+the reference margin
+\[
+ m_0=\tfrac{10727}{10000}-\tfrac{8769}{8192}=\tfrac{11599}{5120000}.
+\]
+
+\begin{proposition}\label{prop:benchmark}
+At these parameters the minimum degree is \(104\) for both local weak
+and global strict polynomial certificates. Requiring the margin \(m_0\)
+raises the minimum degree to \(110\), with local lower bounds and a
+global homogeneous witness in each case.
+\end{proposition}
+
+\begin{proof}
+In the shifted angle \(t=2\theta+\pi/4\), let \(g=2(\cos t+\sin t)\).
+For a homogeneous form of degree \(2N\) with circular trace \(p\), the
+normalized descent at damping \(a'\) is \(\mathcal L_{N,a'}p/p\), where
+\(\mathcal L_{N,a'}p=(a'-g)p-p'/N\). This operator maps real trigonometric
+polynomials of order \(N\) into those of order \(N+1\). For \(a'>0\)
+the periodic integrating factor makes it injective and gives a positive
+trace whenever its numerator is nonnegative and nonzero. Thus the
+operator has a range of real codimension two.
+
+The supplement derives the two annihilating Fourier functionals and
+their Toeplitz representation on modulus squares. By Fej\'er--Riesz
+factorization, an annihilating functional with a positive definite
+matrix excludes every nonzero nonnegative numerator. Exact rational
+matrices exclude all \(N=1,\ldots,51\) at \(a'=10727/10000\) and
+\(N=52,53,54\) at \(a'=8769/8192\). The second damping implements
+the required margin \(m_0\). For a local polynomial, applying the
+inequality to its first nonzero homogeneous term gives a weak inequality
+at that term's degree, with normalized margin at least the requested
+one. The exclusions therefore apply to the total degree.
+
+Conversely, two explicit numerators are of the form
+\(1+w_+|q_+|^2+w_-|q_-|^2\), with positive rational weights. Both
+annihilating moments vanish, and the exact coefficient identity recovers
+the trace at each construction damping. The witness of degree \(104\)
+has a uniform margin of at least \(0.00012786\) at the stated parameter.
+The witness of degree \(110\) has a uniform margin of at least
+\(0.00291169>m_0\).
+\end{proof}
+
+At degree \(104\) the largest uniform margin is strictly less than
+\(0.00012787\) by an additional rational Toeplitz exclusion. The
+supplement gives the full-circle certificates, the corresponding
+arithmetic checks, and the earlier factored witnesses.
+
+For the analytic argument and the factored certificates, the Lean development
+checks the squared Poisson
+identity, the integrated equal-weight count, the low-mass exclusion,
+the cross-arc kernel comparison, and the implication from a finite
+angular bound to positive factors and strict Lie descent. It also
+checks the endpoint determinant in \eqref{eq:endpoint-jacobian}.
+The analytic continuation and asymptotic arguments are proved in
+the manuscript. The supplement describes the verification scope.
+
+\section{Conclusions}
+
+The explicit finite-degree obstruction measures how angular separation
+enters the lower bound. The complementary critical data persist in an
+open coefficient neighborhood of the underlying cubic field, so
+vanishing distance to the moving threshold is sufficient to obtain
+the same sharp degree law for fixed perturbations in that neighborhood.
+The two-parameter bound for the unperturbed family is necessary.
+Matching upper estimates uniform up to degenerate endpoint limits
+remain a separate question.
+
+\section*{Declarations}
+Codex was used in proof development, bibliographic checking, implementation,
+formal verification, and manuscript preparation. The authors assume
+responsibility for all content.
+
+\appendix
+
+\section{Smoothed data and the holomorphic inverse}
+\label{sec:smoothinverse}
+
+\subsection{Real estimates}
+
+The scale \(\ell\) is uniformly Lipschitz and comparable to
+\(s+d(t,\{0,L\})\). Separate fixed neighborhoods of the endpoints,
+where the other factor in \eqref{eq:lengths} is bounded away from
+zero, from their complement. Each square root in \eqref{eq:lengths}
+has real derivative of magnitude at most one.
+Outside \(I\) the two scales \(l,\ell\) are comparable.
+
+Near either endpoint let \(x\) be the endpoint distance and
+\(m=s+x\). On its supported side each profile in
+\eqref{eq:profiles} has order \(p\), with \(p=3/2\) at 0 and
+\(p=1/2\) at \(L\). Its convolution there has size
+comparable to \(m^p\). The lower bound uses a supported interval
+of length comparable to \(s\), within \(O(s)\) of \(t\) and at
+endpoint distance comparable to \(m\). For the upper bound the
+unsmoothed profile is bounded by \(C_b(x+d(t,t'))^p\) as a
+function of \(t'\). Use the kernel bound and
+\(\avg{d(t,0)^pK_s(t)}\lesssim s^p\), valid for \(p<5/2\).
+On the other side of the endpoint, integrate over a supported
+subinterval at endpoint distances between \(m\) and \(2m\).
+Its contribution is at least \(c_b B m^{p-5/2}\).
+On the separated compact subarcs the smoothing is bounded below
+by a positive constant in its support and by \(c_bB\) otherwise,
+using a fixed supported interval. These estimates give
+\(\ell u,\ell w_s\gtrsim B\). They also give \(ul\gtrsim B\),
+since \(l=s\) in \(I\) and \(s(s+x)^p\ge s^{5/2}\).
+
+On the complement of \(I\), the bound
+\(|K_s'(t-t')|\lesssim K_s(t-t')/l(t)\) for \(t'\in I\)
+gives \(|u'|\lesssim u/\ell\). On \(I\), differentiate as
+\(K_s*U_*'\), using the absolute continuity of \(U_*\).
+Near an endpoint, the separated part of the integral is
+\(O(B)\) because \(U_*'\) is integrable. At the endpoint of
+order \(3/2\) the local derivative profile is bounded by
+\(C_b(x+d(t,t'))^{1/2}\) and gives \(O(m^{1/2})\).
+At the endpoint of order \(1/2\), the derivative at a supported
+endpoint distance \(r'\) is \(O((r')^{-1/2})\).
+For \(x\le2s\), integrate with \(K_s\lesssim 1/s\) on
+\(r'\le4s\) and with \(K_s\lesssim B/(r')^{7/2}\) on
+\(r'>4s\). Both terms are \(O(s^{-1/2})\).
+For \(x>2s\), use the kernel mass on \(r'\ge x/2\) to get
+\(O(x^{-1/2})\). On \(r'<x/2\) the contribution is
+\(O(Bx^{-3})\), also \(O(x^{-1/2})\).
+Away from the endpoints of \(I\), \(u'\) is bounded by the local
+smooth derivative and the separated \(O(B)\) contribution.
+This proves \eqref{eq:smoothedbounds}.
+
+\subsection{Branches and contour depth}
+
+On the real axis the displacement satisfies
+\begin{equation}
+ y\lesssim k u l,\qquad |y'|\lesssim kB/\ell,\qquad |Y'|\lesssim k.
+ \label{eq:shiftbounds}
+\end{equation}
+Outside \(I\), \(\ell u/B\gtrsim 1\) and \(l\asymp\ell\),
+so \(1+\log(1+\ell u/B)\lesssim ul/B\).
+Inside \(I\) near the endpoint of order \(p\), put
+\(A_0=s^{p-3/2}\ge1\), \(q_0=(s+x)/s\ge1\).
+There \(ul/B\gtrsim A_0 q_0^p\) and
+\(\ell u/B\lesssim A_0 q_0^{p+1}\).
+The ratio of \(1+\log(1+C_bA_0q_0^{p+1})\) to \(A_0q_0^p\)
+is uniformly bounded. Away from the endpoints inside \(I\),
+\(u\asymp 1\) and \(1+\log(1+C_b/B)\lesssim s/B\).
+For the derivative bounds use \(|(\ell u)'|\lesssim u\)
+from \eqref{eq:smoothedbounds} and \(W'=u/(2\pi)\).
+
+For \(a\in\overline I\), let \(D_s(z-a)=s^2+2-2\cos(z-a)\).
+On real centers \(t\), \(D_s(t-a)\asymp(s+d(t,a))^2\),
+\(|D_s'(t-a)|\lesssim s+d(t,a)\), and \(D_s''\) is uniformly
+bounded in fixed small complex neighborhoods. Thus on
+\(|z-t|\le\epsilon l(t)\) the relative variation of \(D_s(z-a)\)
+is \(O(|z-t|/l(t))\) for each \(a\) in the support. For fixed
+small \(\epsilon\), all arguments lie in the open right half-plane.
+The principal power under the convolution defines a holomorphic
+extension of \(u\) satisfying
+\begin{equation}
+ |u(z)/u(t)-1|\lesssim |z-t|/l(t).
+ \label{eq:ucpx}
+\end{equation}
+The bound follows by integration against the positive profile.
+The same argument with principal square roots extends \(\ell\) on
+a disk of radius a small multiple of \(\ell(t)\) and gives
+relative variation \(O(|z-t|/\ell(t))\).
+Since \(l\lesssim\ell\), the argument \(1+\ell(z)u(z)/B\)
+stays in the right half-plane on a sufficiently small common
+disk and is relatively close to its positive real value.
+The principal logarithm there has variation \(O(|z-t|/l(t))\).
+This also bounds the relative variation of \(y\) since \(y(t)\ge kB\).
+
+Integrate \(u/(2\pi)\) on that angular disk starting at \(t\).
+The primitive agrees with \(W\) on the real interval.
+Choose the radius small enough that the derivative differs
+from \(u(t)/(2\pi)\) by at most \(u(t)/(8\pi)\).
+Integration along segments proves injectivity. Rouch\'e's
+theorem with the linearization gives a disk of radius
+\(\gamma u(t)l(t)\) in its image about \(x=W(t)\), with a fixed
+\(\gamma>0\). The inverse on that mass disk satisfies
+\begin{equation}
+ |\varphi(\zeta)-t|\lesssim|\zeta-x|/u(t),\qquad
+ |\varphi'(\zeta)|\lesssim 1/u(t),\qquad
+ \Rea\varphi'(\zeta)\gtrsim 1/u(t).
+ \label{eq:inverse}
+\end{equation}
+The derivative estimates use \(\varphi'=2\pi/u(\varphi)\).
+Each local inverse is real on the real slice by conjugation
+and agrees there with the increasing real inverse. Overlapping
+real-centered mass disks have connected intersection meeting
+the real axis in an interval, so their inverse branches agree
+throughout the intersection. This preserves the period lift.
+Further decreasing \(\gamma\) makes \(Y=y\circ\varphi\) holomorphic
+on these disks with \(|Y(\zeta)/y(t)-1|\le1/8\).
+The extensions of \(Y\) agree on overlaps and are 1-periodic.
+
+For \(w=x+iv'\), where \(x=W(t)\) and \(|v'|\le y(t)/4\),
+equation~\eqref{eq:shiftbounds} allows \(k\) to be chosen so that
+\(w\) and \(w-iY(w)\) both lie in the mass disk about \(x\).
+The imaginary part \(v'-\Rea Y(w)\) is negative with magnitude
+comparable to \(y(t)\). Apply \eqref{eq:inverse} along a vertical
+segment from the real part of \(w-iY(w)\) to that point. It gives
+\begin{equation}
+ -\Ima\xi(w)\asymp y(t)/u(t),\qquad
+ |\xi(w)-t|\lesssim y(t)/u(t)\lesssim k\ell(t).
+ \label{eq:depth}
+\end{equation}
+Thus the composition is holomorphic in a neighborhood of this
+variable band. Put \(\xi(W(t))=\theta(t)-ih(t)\) on the real
+line. The derivative of \(\xi\circ W\) is
+\[
+ \frac{u(t)}{2\pi}\,\varphi'(W(t)-iY(W(t)))(1-iY'(W(t))).
+\]
+By \eqref{eq:shiftbounds} and \eqref{eq:inverse} it has magnitude
+\(O(1)\) and real part bounded below by a positive
+constant for small \(k\). In particular
+\begin{equation}
+ c_b\le\theta'(t)\le C_b,\qquad
+ |(\xi\circ W)'(t)|\le C_b,\qquad
+ \theta(t+2\pi)=\theta(t)+2\pi .
+ \label{eq:anglemap}
+\end{equation}
+
+\section{The Jacobian correction}\label{sec:jacobian}
+
+For \(|z|<1\), deform the real mass integral along
+\(x-i\lambda Y(x)\) for \(0\le\lambda\le1\).
+The bounds \eqref{eq:shiftbounds} and \eqref{eq:inverse}
+keep the homotopy inside the mass disks and give
+\(\Ima\varphi(x-i\lambda Y(x))\le0\).
+The kernel has no poles there and periodicity cancels the end curves.
+The differential on the final graph is \((1-iY')\,dx\), so
+\[
+ H_{\rm var}(z)-H_s(z)=i\int_0^1 K(x-iY(x),z)Y'(x)\dd x .
+\]
+For each fixed \(s\), the final depth has a positive minimum over
+one real period, so the formula passes to the boundary.
+As \(Y'\) is real, the imaginary part of the right side uses only
+the real part of \(K\). After changing back to angles it is bounded by
+\begin{equation}
+ \int_\T P_{e^{-h(t)}}(t_0-\theta(t))\,|y'(t)|\dd t .
+ \label{eq:poissonjac}
+\end{equation}
+Write \(\ell_0=\ell(t_0)\) and take a fixed small \(a_0>0\).
+On \(d(t,t_0)\le a_0\ell_0\), Lipschitz continuity and
+the logarithmic derivative bounds from
+\eqref{eq:smoothedbounds} and \eqref{eq:shiftbounds} imply that
+\(\ell,u,y\) are comparable to their values at \(t_0\).
+By \eqref{eq:depth} the same holds for \(h\). The local
+Poisson integral without \(|y'|\) is bounded by a constant
+because \(P_{e^{-h}}(\psi)\asymp h/(h^2+d(\psi,0)^2)\) for
+\(0<h\le1\), and the angle map \eqref{eq:anglemap} is increasing
+with derivative bounded below. This part of \eqref{eq:poissonjac}
+is \(O(kB/\ell_0)\).
+On the complement \(\ell(t)\lesssim_{a_0} d(t,t_0)\).
+The displacement is \(O(k\ell(t))\), so
+\(d(\theta(t),t_0)\ge d(t,t_0)/2\) for small \(k\).
+The kernel is \(O(\ell(t)/d(t,t_0)^2)\) by \eqref{eq:depth}.
+Multiplying by \(|y'|\) and integrating \(d^{-2}\) outside the
+near arc gives \(O(kB/\ell_0)\), proving \eqref{eq:jacerr}.
+
+\section{Uniform midpoint error}\label{sec:quad}
+
+Fix the target \(t_0\). Let \(u_0=u(t_0)\), \(y_0=y(t_0)\),
+\(\ell_0=\ell(t_0)\), and \(Q(w)=K(w-iY(w),e^{it_0})\).
+In the mass image of the arc \(t_0\pm a_0\ell_0\) choose the
+nearest interior mesh edges \(A,C\in N^{-1}\mathbb Z\) to
+its endpoints. The real comparabilities in
+Appendix~\ref{sec:jacobian} imply that the mass width between
+each endpoint and its halfway angle is
+\(\gtrsim u_0\ell_0\gtrsim B\). Thus for \(NB\) sufficiently
+large the selected edges are at angular distances between
+\(a_0\ell_0/2\) and \(a_0\ell_0\) from \(t_0\). Periodicity
+makes the remaining cells its complement in a full period
+(Fig.~\ref{fig:rectangle}).
+
+\begin{figure}[tb]
+ \centering
+ \begin{tikzpicture}[x=0.90cm,y=0.62cm,font=\small]
+  \fill[black!5] (1,-1) rectangle (7,1);
+  \draw[line width=1pt] (1,-1) rectangle (7,1);
+  \draw[line width=1pt] (-1,0) -- (9,0) node[right] {\(\Rea w\)};
+  \foreach \j in {0,1,...,8} {\draw[line width=1pt] (\j,-0.10) -- (\j,0.10);}
+  \foreach \j in {1.5,2.5,3.5,4.5,5.5,6.5} {\fill (\j,0) circle (1.55pt);}
+  \draw[line width=1pt,dashed] (4.2,0.08) -- (4.2,1.60) node[above] {\(W(t_0)\)};
+  \node[below] at (1,-1) {\(A\)};
+  \node[below] at (7,-1) {\(C\)};
+  \draw[<->,line width=1pt] (7.45,0) -- (7.45,1) node[midway,right] {\(\gamma_0y_0\)};
+ \end{tikzpicture}
+ \caption{Local mass rectangle with mesh edges on its vertical sides
+ and midpoint nodes in its interior.}
+ \label{fig:rectangle}
+\end{figure}
+
+On the exterior cells \(d(t,t_0)\ge a_0\ell_0/2\) and the
+displacement in \eqref{eq:depth} preserves this distance up to
+a fixed factor. Differentiating \(Q\) and using \eqref{eq:anglemap}
+gives \(|(Q\circ W)'(t)|\lesssim d(t,t_0)^{-2}\).
+In one cell the midpoint error is bounded by its length
+\(1/N\) times the integral of \(|Q'|\) in mass.
+Changing to angle and integrating bounds the exterior error by
+\(C_b/(N\ell_0)\).
+
+Take a rectangle over \([A,C]\) of half height
+\(h_0=\gamma_0 y_0\) with fixed small \(\gamma_0>0\).
+The height is strictly less than \(y(\varphi(x))/4\)
+throughout the base by the near-arc comparabilities.
+Thus \(Q\) is holomorphic in a neighborhood of the rectangle
+by \eqref{eq:depth}. Its depth is \(\asymp y_0/u_0\), with
+angular displacement from \(\varphi(\Rea w)\) bounded by
+\(C_b y_0/u_0\). The depth and triangle inequality give
+\[
+ |Q(w)|\lesssim
+ (y_0/u_0+d(t_0,\varphi(\Rea w)))^{-1}.
+\]
+On each vertical side this is \(O(1/\ell_0)\).
+On either horizontal side, changing real mass to angle gives
+\(\int |Q(w)|\,|\dd w|\lesssim u_0\log(1+u_0\ell_0/y_0)\).
+
+On the positively oriented rectangle let \(T(w)=-\pi\tan(\pi Nw)\).
+Its residues at the midpoint nodes are \(1/N\).
+Let \(\Gamma_\pm\) be the upper and lower halves of the outer
+boundary with inherited orientation, and \(T_\pm=\mp i\pi\).
+Cauchy's theorem on the half-rectangles gives
+\(\int_{\Gamma_\pm}Q\dd w=\mp\int_A^C Q(x)\dd x\).
+Thus the exact local error, discrete integral minus real integral, is
+\[
+ \frac1{2\pi i}\left[
+ \int_{\Gamma_+}(T-T_+)Q\dd w+
+ \int_{\Gamma_-}(T-T_-)Q\dd w\right].
+\]
+On the horizontal sides \(|T-T_\pm|\lesssim e^{-2\pi Nh_0}\)
+for \(Nh_0\) bounded below, as holds once \(NkB\) is large.
+On the vertical sides \(N\Rea w\) is an integer and
+\(\tan(\pi Nw)=i\tanh(\pi N\Ima w)\).
+The factors \(|T-T_\pm|\) are therefore at most
+\(2\pi e^{-2\pi N|\Ima w|}\). Their integration, including
+the intersections with the real line, contributes
+\(C_b/(N\ell_0)\). The full error is bounded by
+\begin{equation}
+ C_b\left[\frac1{N\ell_0}+
+ e^{-c_bNy_0}\,u_0\log(1+u_0\ell_0/y_0)\right].
+ \label{eq:recterror}
+\end{equation}
+Let \(r_0=\ell_0u_0/B\). For \(NB\ge K_b\), the second summand
+in brackets divided by \(B/\ell_0\) is at most
+\(e^{-c_b kK_b}r_0\log(1+r_0/k)/(1+r_0)^{c_b kK_b}\).
+Once \(c_bkK_b\ge2\) the quotient is at most \(1/k\).
+The first summand divided by \(B/\ell_0\) is at most \(1/K_b\).
+This proves \eqref{eq:quaderr} uniformly in the target and scale.
+
+\bibliographystyle{siamplain}
+{\raggedright\bibliography{references}}
+
+\end{document}
